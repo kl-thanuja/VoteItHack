@@ -346,6 +346,7 @@ export default function App() {
     "099a034660c44ca8a104b6a43f2d6e63": "Mayank"
 
   });
+  const [currentIndex, setCurrentIndex] = useState(0);
 
   const projectId = "CES-30";
   const score = 10;
@@ -359,14 +360,13 @@ export default function App() {
   const send = async () => {
     const hashes = Object.keys(data);
 
-    if (hashes.length === 0) {
-      console.log("DOne raawwww");
+    if (currentIndex >= hashes.length) {
+      console.log("Done raawwww");
       return false;
     }
 
-    const index = Math.floor(Math.random() * hashes.length);
-    const randomHash = hashes[index];
-    const name = data[randomHash];
+    const hash = hashes[currentIndex];
+    const name = data[deviceHash];
 
     try {
       const response = await fetch(hitpoint, {
@@ -376,7 +376,7 @@ export default function App() {
         },
         body: JSON.stringify({
           projectId,
-          deviceHash: randomHash,
+          hash,
           name,
           score
         })
@@ -386,13 +386,9 @@ export default function App() {
         throw new Error("Vote failed");
       }
 
-      setData(prev => {
-        const updated = { ...prev };
-        delete updated[randomHash];
-        return updated;
-      });
-
+      setCurrentIndex(prev => prev + 1);
       return true;
+      
     } catch (err) {
       console.log(err);
       return false;
